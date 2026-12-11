@@ -43,15 +43,20 @@ class MediaType extends AbstractType
      */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        // Prépare les formats de fichiers autorisés pour l'affichage dans le message d'erreur
+        // Prépare les formats de fichiers autorisés pour l'affichage dans le message d'erreur et l'aide du champ
         $formats = array_map(
             static fn (string $mime): string => strtoupper(substr((string) strrchr($mime, '/'), 1)),
             $this->mimeTypes
         );
+        $fileHint = \sprintf('Formats acceptés : %s. Taille maximale : %s.', implode(', ', $formats), $this->maxSize);
 
         $builder
             ->add('file', FileType::class, [
                 'label' => 'Image',
+                'help' => $fileHint,
+                'attr' => [
+                    'placeholder' => $fileHint,
+                ],
                 'constraints' => [
                     new NotNull(message: 'Veuillez sélectionner une image.'),
                     new Image(

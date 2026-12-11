@@ -9,6 +9,7 @@
                 {% for media in guest.medias %}
                     <div class="col-4 media mb-4">
                         <img class="w-100" src="{{ asset(media.path) }}" alt="{{ media.title }}"{% if loop.index0 >= 3 %}loading="lazy"{% endif %}>
+                        <p class="text-center mb-0 mt-2 media-title">{{ media.title }}</p>
                     </div>
                 {% endfor %}
             </div>
