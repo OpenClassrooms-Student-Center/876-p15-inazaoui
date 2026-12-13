@@ -8,7 +8,7 @@
 
 Application web développée avec **Symfony 7.4** pour le portfolio de la photographe **Ina Zaoui**. Elle permet d'exposer ses œuvres classées par albums ainsi que celles d'artistes invités, tout en offrant un espace d'administration dédié à la gestion des médias, des albums et des comptes invités.
 
-Ce projet s'inscrit dans le cadre du projet 15 de la formation Openclassrooms : **Développeur d'applications PHP Symfony**. Ce projet, intitulé **Refactorisez le code d'un site pour l'optimiser**, vise à mettre en pratique les compétences acquises tout au long de la formation, notamment en matière de qualité de code, de sécurité, d'optimisation des performances et d'intégration continue.
+Cette application s'inscrit dans le cadre du projet 15 de la formation Openclassrooms : **Développeur d'applications PHP Symfony**. Ce projet, intitulé **Refactorisez le code d'un site pour l'optimiser**, vise à mettre en pratique les compétences acquises tout au long de la formation, notamment en matière de qualité de code, de sécurité, d'optimisation des performances et d'intégration continue.
 
 ---
 
@@ -45,7 +45,7 @@ Ce projet s'inscrit dans le cadre du projet 15 de la formation Openclassrooms : 
 
 ### Stack technique
 
-- **Backend** : PHP >= 8.5, Symfony 7.4 (`framework-bundle`, `security-bundle`, `form`, `validator`, `mailer`, `doctrine-messenger`, `monolog-bundle`)
+- **Backend** : PHP >= 8.5, Symfony 7.4 (`framework-bundle`, `security-bundle`, `form`, `validator`, `monolog-bundle`)
 - **Base de données** : MySQL 8.0 (`utf8mb4`) avec Doctrine ORM 3.2, Doctrine DBAL 3 et Doctrine Migrations 3.3
 - **Frontend** : Twig 3, Symfony AssetMapper (`importmap.php`), Bootstrap 5.3 & Popper.js 2.11 (sans build Node.js)
 - **Qualité & Tests** : PHPUnit 11.5, PHPStan 2.3 (niveau 6 + extensions Symfony & Doctrine), PHP CS Fixer 3.95
@@ -69,8 +69,8 @@ Assurez-vous de disposer des outils suivants sur votre machine :
 1. **Cloner le dépôt**
 
     ```bash
-    git clone <url-du-depot>
-    cd 876-p15-inazaoui
+    git clone <url-du-depot> <dossier-du-projet>
+    cd <dossier-du-projet>
     ```
 
 2. **Installer les dépendances PHP**
@@ -87,7 +87,6 @@ Assurez-vous de disposer des outils suivants sur votre machine :
 
     ```dotenv
     APP_ENV=dev
-    APP_SECRET=votre_cle_secrete_aleatoire
 
     # Connexion MySQL 8
     DATABASE_URL="mysql://app:!ChangeMe!@127.0.0.1:3306/ina_zaoui?serverVersion=8&charset=utf8mb4"
@@ -113,7 +112,7 @@ Assurez-vous de disposer des outils suivants sur votre machine :
 
     > Les fixtures créent 4 utilisateurs, 5 albums et 200 médias, et copient les images sources depuis `tests/Fixtures/images/` vers `public/uploads/test/`.
 
-6. **Compilation des assets (production uniquement)**
+6. **Compilation des assets (en environnement de production uniquement)**
 
     En développement, AssetMapper sert les fichiers dynamiquement. Pour un environnement de production :
 
